@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Nikita Shimko — Data engineering</title>
+<meta name="description" content="A monthly snapshot was missing 15 items in one group and two in another. Different item types had been updated on different days.">
+<meta property="og:title" content="Nikita Shimko — Data engineering">
+<meta property="og:description" content="A monthly snapshot was missing 15 items in one group and two in another. Different item types had been updated on different days.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://kiwunaka.github.io/assets/share-en.png">
+<meta property="og:image:alt" content="Nikita Shimko — Applied AI and analytics">
+<meta name="twitter:card" content="summary_large_image">
+<meta property="og:url" content="https://kiwunaka.github.io/en/data/">
+<link rel="canonical" href="https://kiwunaka.github.io/en/data/">
+<link rel="alternate" hreflang="ru" href="https://kiwunaka.github.io/ru/data/">
+<link rel="alternate" hreflang="en" href="https://kiwunaka.github.io/en/data/">
+<link rel="icon" href="/assets/mark.svg" type="image/svg+xml">
+<link rel="preload" href="/assets/onest.ttf" as="font" type="font/ttf" crossorigin>
+<link rel="stylesheet" href="/assets/site.css">
+<link rel="stylesheet" href="/assets/small.css">
+<script defer src="/assets/lang.js"></script>
+<script defer src="/assets/lab.js"></script></head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="wrap top">
+  <a class="brand" href="/en/"><img src="/assets/mark.svg" width="36" height="36" alt="">Nikita Shimko</a>
+  <nav aria-label="Main navigation">
+    <a href="/en/#work">Projects</a>
+    <a href="/en/#experience">Experience</a>
+    <a href="https://github.com/Kiwunaka">GitHub <svg class="arr diag" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h17M13 5l7 7-7 7"/></svg></a>
+  </nav>
+  <div class="top-tools">
+    <a data-language href="/ru/data/" hreflang="ru" lang="ru" aria-label="Переключить на русский"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" width="19" height="19" aria-hidden="true"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/></svg>RU</a>
+    <a class="pill" href="#contact">Contact</a>
+  </div>
+</header>
+<main id="main">
+<section class="wrap detail-hero">
+  <a class="back" href="/en/#work"><svg class="arr left" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h17M13 5l7 7-7 7"/></svg> All areas</a>
+  <h1>Data engineering</h1>
+  <div class="route-list" aria-label="Other areas"><a href="/en/ai/">Applied AI</a><a href="/en/bi/">Analytics &amp; BI</a><a href="/en/data/" aria-current="page">Data engineering</a><a href="/en/ml/">ML &amp; speech</a><a href="/en/product/">Product ownership</a></div>
+</section>
+<section class="wrap focus" id="case-1">
+  <article>
+    <h2>Where did 17 items go?</h2>
+    <p>A monthly snapshot was missing 15 items in one group and two in another. Different item types had been updated on different days.</p><p>The query used one latest date for an entire group. I traced the gap to snapshot selection. Our fix included the item type in the grouping, the join condition and the ReplacingMergeTree sorting key.</p><p>The computation and the storage key now share the same granularity. Try the example to see which records disappear when all types use one date.</p>
+    <small>ClickHouse · SQL · ReplacingMergeTree</small>
+  </article>
+  <div class="lab" data-lab="data">
+   <div class="lab-top"><b>Try an example</b><span>Sample data</span></div>
+   <div id="options"></div><div id="output" aria-live="polite"></div>
+  </div>
+</section>
+<section class="wrap stories">
+  <article class="story" id="case-2">
+    <div><h2>Refreshing data marts in ClickHouse</h2><small>ETL · ClickHouse · SQL · dbt</small></div>
+    <div><p>Opening the first version of the reports triggered repeated joins against reference tables and monthly aggregates.</p><p>I optimized SQL and prepared the dependencies and checks for a dbt migration. Colleagues implemented the dbt models. Across 11 main datasets we removed redundant joins and read the prepared columns directly.</p><p>I estimate that our team refreshed data marts and aggregates about 2.5 times as fast as in the initial ClickHouse implementation after the SQL work.</p></div>
+  </article>
+  <article class="story" id="case-3">
+    <div><h2>Avoiding duplicate fare alerts</h2><small>Python · FastAPI · SQLAlchemy · PostgreSQL</small></div>
+    <div><p>In Flight Hunter I split request interpretation, fare search and notifications. A language model extracts the itinerary, while the provider supplies the price.</p><p>The API persists the job and a worker checks offers. A request with the same key and payload returns the existing job. A changed payload under that key returns a conflict.</p><p>Tests cover repeated observations, small price changes and delivery failures.</p><a class="external" href="https://github.com/Kiwunaka/aviasales">Flight Hunter <svg class="arr diag" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h17M13 5l7 7-7 7"/></svg></a></div>
+  </article>
+  <article class="story" id="case-4">
+    <div><h2>Two branches or one duplicate listing?</h2><small>Entity resolution · Data quality · API</small></div>
+    <div><p>In a shared calendar I combined venue listings from several directories. Identical names could indicate a duplicate or a nearby branch.</p><p>I matched names, addresses and coordinates before ranking recommendations. Proximity alone was insufficient to merge records.</p><p>I tested duplicate consolidation and false merges of neighboring branches separately.</p></div>
+  </article>
+</section>
+<section class="wrap more" id="more"><h2>More projects</h2>
+<div class="three"><article><h3>Form delivery</h3><p>A Telegram Mini App returns the existing form on duplicate delivery. I tested concurrent submissions against PostgreSQL.</p></article><article><h3>POKROV Media</h3><p>File processing and delivery are separate so a failed delivery can be distinguished from a failed render.</p><a class="external" href="https://t.me/pokrovmedia_bot">Explore <svg class="arr diag" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h17M13 5l7 7-7 7"/></svg></a></article><article><h3>Report validation</h3><p>I reproduced a 73-item discrepancy directly in the source systems during a BI migration.</p><a class="external" href="/en/bi/#case-2">Explore <svg class="arr" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h17M13 5l7 7-7 7"/></svg></a></article></div>
+</section>
+<section class="wrap tracks" id="work">
+  <h2>Other areas</h2>
+  <a class="track" href="/en/ai/">
+    <span class="icon" aria-hidden="true"><svg viewBox="0 0 39 40" width="38" height="38" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linejoin="round" stroke-linecap="round"><path d="M5 22 17 10l14 7-3 13-11 3L5 22Zm0 0 16-2 7 10M17 10l4 10-4 13m4-13 10-3"/><circle cx="5" cy="22" r="2.6" fill="white"/><circle cx="17" cy="10" r="2.6" fill="white"/><circle cx="31" cy="17" r="2.6" fill="white"/><circle cx="28" cy="30" r="2.6" fill="white"/><circle cx="17" cy="33" r="2.6" fill="white"/><circle cx="21" cy="20" r="2.6" fill="white"/></svg></span>
+    <h3>Applied AI</h3><span class="brief">Evidence checks, search and LLM evaluation</span><span class="go"><svg class="arr diag" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h17M13 5l7 7-7 7"/></svg></span>
+  </a>
+  <a class="track" href="/en/bi/">
+    <span class="icon" aria-hidden="true"><svg viewBox="0 0 39 40" width="38" height="38" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linejoin="round" stroke-linecap="round"><path d="M4 33V20h6v13zM16 33V13h6v20zM28 33V6h6v27z"/><path d="M5 11 15 6"/></svg></span>
+    <h3>Analytics &amp; BI</h3><span class="brief">DAX to SQL, dashboards and KPI reconciliation</span><span class="go"><svg class="arr diag" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h17M13 5l7 7-7 7"/></svg></span>
+  </a>
+  <a class="track" href="/en/ml/">
+    <span class="icon" aria-hidden="true"><svg viewBox="0 0 39 40" width="38" height="38" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linejoin="round" stroke-linecap="round"><path d="M3 17v6M8 11v17M13 5v30M18 14v12M23 8v22M28 12v15M33 16v7"/></svg></span>
+    <h3>ML &amp; speech</h3><span class="brief">Training a classifier, speech synthesis and transcription</span><span class="go"><svg class="arr diag" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h17M13 5l7 7-7 7"/></svg></span>
+  </a>
+  <a class="track" href="/en/product/">
+    <span class="icon" aria-hidden="true"><svg viewBox="0 0 39 40" width="38" height="38" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linejoin="round" stroke-linecap="round"><path d="M17 5a15 15 0 1 0 16 17H17z" /><path d="M22 4v13h13A15 15 0 0 0 22 4Z"/></svg></span>
+    <h3>Product ownership</h3><span class="brief">POKROV, subscriptions, analytics and internal tools</span><span class="go"><svg class="arr diag" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h17M13 5l7 7-7 7"/></svg></span>
+  </a>
+</section>
+</main>
+<footer id="contact"><div class="wrap">
+  <div><h2>Get in touch</h2><p>I work in English and Russian. Contact me for a copy of my résumé.</p></div>
+  <div class="contacts"><a class="external" href="mailto:kiwunaka@gmail.com">kiwunaka@gmail.com <svg class="arr" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h17M13 5l7 7-7 7"/></svg></a><a class="external" href="https://t.me/kiwunaka">Telegram <svg class="arr diag" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h17M13 5l7 7-7 7"/></svg></a><a class="external" href="https://github.com/Kiwunaka">GitHub <svg class="arr diag" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h17M13 5l7 7-7 7"/></svg></a></div>
+</div></footer>
+</body></html>

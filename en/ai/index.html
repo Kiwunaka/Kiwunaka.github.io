@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Nikita Shimko — Applied AI</title>
+<meta name="description" content="Screenshots and short messages often describe the same meeting. I built an assistant that drafts a record and shows where each proposed change came from.">
+<meta property="og:title" content="Nikita Shimko — Applied AI">
+<meta property="og:description" content="Screenshots and short messages often describe the same meeting. I built an assistant that drafts a record and shows where each proposed change came from.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://kiwunaka.github.io/assets/share-en.png">
+<meta property="og:image:alt" content="Nikita Shimko — Applied AI and analytics">
+<meta name="twitter:card" content="summary_large_image">
+<meta property="og:url" content="https://kiwunaka.github.io/en/ai/">
+<link rel="canonical" href="https://kiwunaka.github.io/en/ai/">
+<link rel="alternate" hreflang="ru" href="https://kiwunaka.github.io/ru/ai/">
+<link rel="alternate" hreflang="en" href="https://kiwunaka.github.io/en/ai/">
+<link rel="icon" href="/assets/mark.svg" type="image/svg+xml">
+<link rel="preload" href="/assets/onest.ttf" as="font" type="font/ttf" crossorigin>
+<link rel="stylesheet" href="/assets/site.css">
+<link rel="stylesheet" href="/assets/small.css">
+<script defer src="/assets/lang.js"></script>
+<script defer src="/assets/lab.js"></script></head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="wrap top">
+  <a class="brand" href="/en/"><img src="/assets/mark.svg" width="36" height="36" alt="">Nikita Shimko</a>
+  <nav aria-label="Main navigation">
+    <a href="/en/#work">Projects</a>
+    <a href="/en/#experience">Experience</a>
+    <a href="https://github.com/Kiwunaka">GitHub <svg class="arr diag" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h17M13 5l7 7-7 7"/></svg></a>
+  </nav>
+  <div class="top-tools">
+    <a data-language href="/ru/ai/" hreflang="ru" lang="ru" aria-label="Переключить на русский"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" width="19" height="19" aria-hidden="true"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/></svg>RU</a>
+    <a class="pill" href="#contact">Contact</a>
+  </div>
+</header>
+<main id="main">
+<section class="wrap detail-hero">
+  <a class="back" href="/en/#work"><svg class="arr left" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h17M13 5l7 7-7 7"/></svg> All areas</a>
+  <h1>Applied AI</h1>
+  <div class="route-list" aria-label="Other areas"><a href="/en/ai/" aria-current="page">Applied AI</a><a href="/en/bi/">Analytics &amp; BI</a><a href="/en/data/">Data engineering</a><a href="/en/ml/">ML &amp; speech</a><a href="/en/product/">Product ownership</a></div>
+</section>
+<section class="wrap focus" id="case-1">
+  <article>
+    <h2>Checking a model’s answer before it reaches the CRM</h2>
+    <p>Screenshots and short messages often describe the same meeting. I built an assistant that drafts a record and shows where each proposed change came from.</p><p>A PostgreSQL queue feeds a multimodal model from private storage. Code checks whether the quoted evidence exists and which record it belongs to. Conflicting amounts and ambiguous identities trigger a review.</p><p>On the test deployment, duplicate images can be linked to an existing record. A proposed time goes into a draft. The confirmed meeting stays put until a staff member approves the change.</p>
+    <small>Vision · PostgreSQL · pg-boss · Telegram</small>
+  </article>
+  <div class="lab" data-lab="ai">
+   <div class="lab-top"><b>Try an example</b><span>Sample data</span></div>
+   <div id="options"></div><div id="output" aria-live="polite"></div>
+  </div>
+</section>
+<section class="wrap stories">
+  <article class="story" id="case-2">
+    <div><h2>Twelve requests, one generation left</h2><small>Python · PostgreSQL · fal · Telegram</small></div>
+    <div><p>Image models in POKROV AI have different inputs and costs. Concurrent requests could spend the same remaining credit more than once.</p><p>I mapped fal model schemas to input validation and a PostgreSQL reservation step. In the catalog snapshot, 351 of 599 API operations were runnable. If a provider response goes missing, the request stays available for reconciliation.</p><p>With enough test credit for one generation, only one of 12 requests secured a reservation. The two workers made a single call to the mock provider.</p><a class="external" href="https://t.me/pokrov_aibot">POKROV AI <svg class="arr diag" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h17M13 5l7 7-7 7"/></svg></a></div>
+  </article>
+  <article class="story" id="case-3">
+    <div><h2>Correct query, wrong explanation</h2><small>LLM evals · Python · SQL · SQLite</small></div>
+    <div><p>I compared three language models on seven tasks for a personal assistant. I checked factual accuracy, response structure, SQL results, cost and latency.</p><p>All three SQL submissions passed the test data. In a separate explanation one model claimed that COUNT(*) after a LEFT JOIN counted customers. I built a counterexample.</p><p>One customer had two orders and another had none. The join produced three rows for two customers. A response-format check alone would have missed that error.</p><details><summary>Show the SQL counterexample</summary><pre><code>WITH customers(id) AS (VALUES (1), (2)),
+orders(id, customer_id) AS (
+  VALUES (10, 1), (11, 1)
+)
+SELECT count(*) AS joined_rows,
+       count(DISTINCT c.id) AS customers
+FROM customers c
+LEFT JOIN orders o ON c.id = o.customer_id;
+<span>-- joined_rows = 3, customers = 2</span></code></pre></details></div>
+  </article>
+  <article class="story" id="case-4">
+    <div><h2>Product search with partial results</h2><small>MCP · Python · REST · ChatGPT</small></div>
+    <div><p>I built a private MCP service with 37 tools across six marketplaces. One workflow compares prices across four sources.</p><p>Searches run concurrently. The adapter normalizes prices to rubles, verifies listing IDs and keeps filters intact across pages.</p><p>I checked listings, detail views and pagination on a phone. An unavailable source is reported separately so the other results remain useful.</p></div>
+  </article>
+</section>
+<section class="wrap more" id="more"><h2>More projects</h2>
+<div class="three"><article><h3>FAL Studio</h3><p>A scene editor where the output of one node becomes the next shot’s starting frame.</p><a class="external" href="https://github.com/Kiwunaka/falworkflowtest">GitHub <svg class="arr diag" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h17M13 5l7 7-7 7"/></svg></a></article><article><h3>codexRS</h3><p>An independent Codex client that guards against late responses overwriting an active task.</p><a class="external" href="https://github.com/Kiwunaka/codexRS">GitHub <svg class="arr diag" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h17M13 5l7 7-7 7"/></svg></a></article><article><h3>Document retrieval</h3><p>I built an OCR workflow and connected a language assistant to purchasing records, adding context for codes and fields.</p></article></div>
+</section>
+<section class="wrap tracks" id="work">
+  <h2>Other areas</h2>
+  <a class="track" href="/en/bi/">
+    <span class="icon" aria-hidden="true"><svg viewBox="0 0 39 40" width="38" height="38" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linejoin="round" stroke-linecap="round"><path d="M4 33V20h6v13zM16 33V13h6v20zM28 33V6h6v27z"/><path d="M5 11 15 6"/></svg></span>
+    <h3>Analytics &amp; BI</h3><span class="brief">DAX to SQL, dashboards and KPI reconciliation</span><span class="go"><svg class="arr diag" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h17M13 5l7 7-7 7"/></svg></span>
+  </a>
+  <a class="track" href="/en/data/">
+    <span class="icon" aria-hidden="true"><svg viewBox="0 0 39 40" width="38" height="38" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linejoin="round" stroke-linecap="round"><path d="M3 15 19 6l16 9-16 9zM3 21l16 9 16-9M3 27l16 9 16-9"/></svg></span>
+    <h3>Data engineering</h3><span class="brief">Data marts, reconciliation and event delivery</span><span class="go"><svg class="arr diag" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h17M13 5l7 7-7 7"/></svg></span>
+  </a>
+  <a class="track" href="/en/ml/">
+    <span class="icon" aria-hidden="true"><svg viewBox="0 0 39 40" width="38" height="38" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linejoin="round" stroke-linecap="round"><path d="M3 17v6M8 11v17M13 5v30M18 14v12M23 8v22M28 12v15M33 16v7"/></svg></span>
+    <h3>ML &amp; speech</h3><span class="brief">Training a classifier, speech synthesis and transcription</span><span class="go"><svg class="arr diag" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h17M13 5l7 7-7 7"/></svg></span>
+  </a>
+  <a class="track" href="/en/product/">
+    <span class="icon" aria-hidden="true"><svg viewBox="0 0 39 40" width="38" height="38" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linejoin="round" stroke-linecap="round"><path d="M17 5a15 15 0 1 0 16 17H17z" /><path d="M22 4v13h13A15 15 0 0 0 22 4Z"/></svg></span>
+    <h3>Product ownership</h3><span class="brief">POKROV, subscriptions, analytics and internal tools</span><span class="go"><svg class="arr diag" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h17M13 5l7 7-7 7"/></svg></span>
+  </a>
+</section>
+</main>
+<footer id="contact"><div class="wrap">
+  <div><h2>Get in touch</h2><p>I work in English and Russian. Contact me for a copy of my résumé.</p></div>
+  <div class="contacts"><a class="external" href="mailto:kiwunaka@gmail.com">kiwunaka@gmail.com <svg class="arr" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h17M13 5l7 7-7 7"/></svg></a><a class="external" href="https://t.me/kiwunaka">Telegram <svg class="arr diag" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h17M13 5l7 7-7 7"/></svg></a><a class="external" href="https://github.com/Kiwunaka">GitHub <svg class="arr diag" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h17M13 5l7 7-7 7"/></svg></a></div>
+</div></footer>
+</body></html>

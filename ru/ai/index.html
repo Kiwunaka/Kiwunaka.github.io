@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Никита Шимко — Прикладной ИИ</title>
+<meta name="description" content="Сотруднику присылают скриншоты, описания и поправки к встречам. Я сделал помощника, который собирает из них карточку и показывает источник каждого изменения.">
+<meta property="og:title" content="Никита Шимко — Прикладной ИИ">
+<meta property="og:description" content="Сотруднику присылают скриншоты, описания и поправки к встречам. Я сделал помощника, который собирает из них карточку и показывает источник каждого изменения.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://kiwunaka.github.io/assets/share-ru.png">
+<meta property="og:image:alt" content="Никита Шимко — Прикладной ИИ и аналитика">
+<meta name="twitter:card" content="summary_large_image">
+<meta property="og:url" content="https://kiwunaka.github.io/ru/ai/">
+<link rel="canonical" href="https://kiwunaka.github.io/ru/ai/">
+<link rel="alternate" hreflang="ru" href="https://kiwunaka.github.io/ru/ai/">
+<link rel="alternate" hreflang="en" href="https://kiwunaka.github.io/en/ai/">
+<link rel="icon" href="/assets/mark.svg" type="image/svg+xml">
+<link rel="preload" href="/assets/onest.ttf" as="font" type="font/ttf" crossorigin>
+<link rel="stylesheet" href="/assets/site.css">
+<link rel="stylesheet" href="/assets/small.css">
+<script defer src="/assets/lang.js"></script>
+<script defer src="/assets/lab.js"></script></head>
+<body>
+<a class="skip" href="#main">К содержанию</a>
+<header class="wrap top">
+  <a class="brand" href="/ru/"><img src="/assets/mark.svg" width="36" height="36" alt="">Никита Шимко</a>
+  <nav aria-label="Основная навигация">
+    <a href="/ru/#work">Проекты</a>
+    <a href="/ru/#experience">Опыт</a>
+    <a href="https://github.com/Kiwunaka">GitHub <svg class="arr diag" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h17M13 5l7 7-7 7"/></svg></a>
+  </nav>
+  <div class="top-tools">
+    <a data-language href="/en/ai/" hreflang="en" lang="en" aria-label="Switch to English"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" width="19" height="19" aria-hidden="true"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/></svg>EN</a>
+    <a class="pill" href="#contact">Связаться</a>
+  </div>
+</header>
+<main id="main">
+<section class="wrap detail-hero">
+  <a class="back" href="/ru/#work"><svg class="arr left" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h17M13 5l7 7-7 7"/></svg> Все направления</a>
+  <h1>Прикладной ИИ</h1>
+  <div class="route-list" aria-label="Другие направления"><a href="/ru/ai/" aria-current="page">Прикладной ИИ</a><a href="/ru/bi/">Аналитика и BI</a><a href="/ru/data/">Инженерия данных</a><a href="/ru/ml/">ML и речь</a><a href="/ru/product/">Управление продуктом</a></div>
+</section>
+<section class="wrap focus" id="case-1">
+  <article>
+    <h2>Как проверить ответ модели до записи в CRM</h2>
+    <p>Сотруднику присылают скриншоты, описания и поправки к встречам. Я сделал помощника, который собирает из них карточку и показывает источник каждого изменения.</p><p>Входящие материалы попадают в закрытое хранилище. Через очередь PostgreSQL обработчик передаёт изображение мультимодальной модели. Дальше код проверяет, есть ли цитата в источнике и к какой записи она относится. Если суммы расходятся или подходят две карточки, помощник просит уточнение.</p><p>На тестовом стенде повторное изображение можно привязать к существующей записи. Новое время попадает в черновик. Подтверждённая встреча остаётся на месте до решения сотрудника.</p>
+    <small>Vision · PostgreSQL · pg-boss · Telegram</small>
+  </article>
+  <div class="lab" data-lab="ai">
+   <div class="lab-top"><b>Проверка на примере</b><span>Условные данные</span></div>
+   <div id="options"></div><div id="output" aria-live="polite"></div>
+  </div>
+</section>
+<section class="wrap stories">
+  <article class="story" id="case-2">
+    <div><h2>Двенадцать запросов на одну генерацию</h2><small>Python · PostgreSQL · fal · Telegram</small></div>
+    <div><p>В POKROV AI доступны разные модели изображений. У каждой свои параметры и стоимость. Одновременные запросы могут потратить остаток пользователя несколько раз.</p><p>Я связал схемы моделей fal с проверкой параметров и резервированием в PostgreSQL. На момент проверки в каталоге было 599 операций API, для 351 поддерживался запуск. Если ответ провайдера потерялся, система сохраняет запрос для сверки.</p><p>В тесте с бюджетом на одну генерацию только один из 12 запросов получил резерв. Два параллельных обработчика обратились к тестовому провайдеру один раз.</p><a class="external" href="https://t.me/pokrov_aibot">POKROV AI <svg class="arr diag" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h17M13 5l7 7-7 7"/></svg></a></div>
+  </article>
+  <article class="story" id="case-3">
+    <div><h2>Запрос верный. Объяснение ошибочно.</h2><small>LLM evals · Python · SQL · SQLite</small></div>
+    <div><p>Для личного ассистента я сравнил три языковые модели на семи общих задачах. Проверял сохранность фактов, формат ответа, SQL, стоимость и время.</p><p>Все три запроса прошли на контрольном наборе. В отдельном объяснении одна модель связала COUNT(*) после LEFT JOIN с количеством клиентов. Я построил контрпример.</p><p>У первого клиента два заказа, у второго ни одного. В результате три строки на двух клиентов. Этот пример выявил ошибку, которую пропустила бы проверка формата ответа.</p><details><summary>Показать контрпример SQL</summary><pre><code>WITH customers(id) AS (VALUES (1), (2)),
+orders(id, customer_id) AS (
+  VALUES (10, 1), (11, 1)
+)
+SELECT count(*) AS joined_rows,
+       count(DISTINCT c.id) AS customers
+FROM customers c
+LEFT JOIN orders o ON c.id = o.customer_id;
+<span>-- joined_rows = 3, customers = 2</span></code></pre></details></div>
+  </article>
+  <article class="story" id="case-4">
+    <div><h2>Поиск товаров с частичными ответами</h2><small>MCP · Python · REST · ChatGPT</small></div>
+    <div><p>В собственном MCP-сервисе для ChatGPT я собрал 37 инструментов для шести площадок. Один из сценариев — сравнение цен сразу по четырём источникам.</p><p>Поиск запускается параллельно. Сервис приводит цены к рублям, проверяет идентификаторы карточек и сохраняет фильтры при переходе на другую страницу.</p><p>На телефоне проверил выдачу, карточки и переход на вторую страницу. Сбой одного источника показывается отдельно, результаты остальных сохраняются.</p></div>
+  </article>
+</section>
+<section class="wrap more" id="more"><h2>Ещё проекты</h2>
+<div class="three"><article><h3>FAL Studio</h3><p>Редактор сцен, в котором результат одного узла становится входным кадром следующего.</p><a class="external" href="https://github.com/Kiwunaka/falworkflowtest">GitHub <svg class="arr diag" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h17M13 5l7 7-7 7"/></svg></a></article><article><h3>codexRS</h3><p>Независимый клиент для Codex. Запоздалый результат не заменяет состояние уже открытой задачи.</p><a class="external" href="https://github.com/Kiwunaka/codexRS">GitHub <svg class="arr diag" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h17M13 5l7 7-7 7"/></svg></a></article><article><h3>Поиск по документам</h3><p>Собрал OCR закупочных документов и подключил LLM-помощника к базе. Для поиска добавил расшифровку кодов и значений полей.</p></article></div>
+</section>
+<section class="wrap tracks" id="work">
+  <h2>Другие направления</h2>
+  <a class="track" href="/ru/bi/">
+    <span class="icon" aria-hidden="true"><svg viewBox="0 0 39 40" width="38" height="38" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linejoin="round" stroke-linecap="round"><path d="M4 33V20h6v13zM16 33V13h6v20zM28 33V6h6v27z"/><path d="M5 11 15 6"/></svg></span>
+    <h3>Аналитика и BI</h3><span class="brief">От DAX до SQL, дашборды и расхождения в метриках</span><span class="go"><svg class="arr diag" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h17M13 5l7 7-7 7"/></svg></span>
+  </a>
+  <a class="track" href="/ru/data/">
+    <span class="icon" aria-hidden="true"><svg viewBox="0 0 39 40" width="38" height="38" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linejoin="round" stroke-linecap="round"><path d="M3 15 19 6l16 9-16 9zM3 21l16 9 16-9M3 27l16 9 16-9"/></svg></span>
+    <h3>Инженерия данных</h3><span class="brief">Витрины, сверка источников и доставка событий</span><span class="go"><svg class="arr diag" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h17M13 5l7 7-7 7"/></svg></span>
+  </a>
+  <a class="track" href="/ru/ml/">
+    <span class="icon" aria-hidden="true"><svg viewBox="0 0 39 40" width="38" height="38" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linejoin="round" stroke-linecap="round"><path d="M3 17v6M8 11v17M13 5v30M18 14v12M23 8v22M28 12v15M33 16v7"/></svg></span>
+    <h3>ML и речь</h3><span class="brief">Обучение классификатора, синтез и распознавание речи</span><span class="go"><svg class="arr diag" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h17M13 5l7 7-7 7"/></svg></span>
+  </a>
+  <a class="track" href="/ru/product/">
+    <span class="icon" aria-hidden="true"><svg viewBox="0 0 39 40" width="38" height="38" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linejoin="round" stroke-linecap="round"><path d="M17 5a15 15 0 1 0 16 17H17z" /><path d="M22 4v13h13A15 15 0 0 0 22 4Z"/></svg></span>
+    <h3>Управление продуктом</h3><span class="brief">POKROV, подписки, аналитика и внутренние продукты</span><span class="go"><svg class="arr diag" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h17M13 5l7 7-7 7"/></svg></span>
+  </a>
+</section>
+</main>
+<footer id="contact"><div class="wrap">
+  <div><h2>Связаться со мной</h2><p>Готов к работе на русском и английском. Резюме отправлю лично.</p></div>
+  <div class="contacts"><a class="external" href="mailto:kiwunaka@gmail.com">kiwunaka@gmail.com <svg class="arr" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h17M13 5l7 7-7 7"/></svg></a><a class="external" href="https://t.me/kiwunaka">Telegram <svg class="arr diag" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h17M13 5l7 7-7 7"/></svg></a><a class="external" href="https://github.com/Kiwunaka">GitHub <svg class="arr diag" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h17M13 5l7 7-7 7"/></svg></a></div>
+</div></footer>
+</body></html>

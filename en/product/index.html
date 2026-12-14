@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Nikita Shimko — Product ownership</title>
+<meta name="description" content="I founded POKROV, starting with a Telegram service and shipping Android and Windows apps. I own product decisions, subscriptions, analytics, support and releases.">
+<meta property="og:title" content="Nikita Shimko — Product ownership">
+<meta property="og:description" content="I founded POKROV, starting with a Telegram service and shipping Android and Windows apps. I own product decisions, subscriptions, analytics, support and releases.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://kiwunaka.github.io/assets/share-en.png">
+<meta property="og:image:alt" content="Nikita Shimko — Applied AI and analytics">
+<meta name="twitter:card" content="summary_large_image">
+<meta property="og:url" content="https://kiwunaka.github.io/en/product/">
+<link rel="canonical" href="https://kiwunaka.github.io/en/product/">
+<link rel="alternate" hreflang="ru" href="https://kiwunaka.github.io/ru/product/">
+<link rel="alternate" hreflang="en" href="https://kiwunaka.github.io/en/product/">
+<link rel="icon" href="/assets/mark.svg" type="image/svg+xml">
+<link rel="preload" href="/assets/onest.ttf" as="font" type="font/ttf" crossorigin>
+<link rel="stylesheet" href="/assets/site.css">
+<link rel="stylesheet" href="/assets/small.css">
+<script defer src="/assets/lang.js"></script>
+<script defer src="/assets/lab.js"></script></head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="wrap top">
+  <a class="brand" href="/en/"><img src="/assets/mark.svg" width="36" height="36" alt="">Nikita Shimko</a>
+  <nav aria-label="Main navigation">
+    <a href="/en/#work">Projects</a>
+    <a href="/en/#experience">Experience</a>
+    <a href="https://github.com/Kiwunaka">GitHub <svg class="arr diag" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h17M13 5l7 7-7 7"/></svg></a>
+  </nav>
+  <div class="top-tools">
+    <a data-language href="/ru/product/" hreflang="ru" lang="ru" aria-label="Переключить на русский"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" width="19" height="19" aria-hidden="true"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/></svg>RU</a>
+    <a class="pill" href="#contact">Contact</a>
+  </div>
+</header>
+<main id="main">
+<section class="wrap detail-hero">
+  <a class="back" href="/en/#work"><svg class="arr left" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h17M13 5l7 7-7 7"/></svg> All areas</a>
+  <h1>Product ownership</h1>
+  <div class="route-list" aria-label="Other areas"><a href="/en/ai/">Applied AI</a><a href="/en/bi/">Analytics &amp; BI</a><a href="/en/data/">Data engineering</a><a href="/en/ml/">ML &amp; speech</a><a href="/en/product/" aria-current="page">Product ownership</a></div>
+</section>
+<section class="wrap focus" id="case-1">
+  <article>
+    <h2>From first visit to first connection</h2>
+    <p>I founded POKROV, starting with a Telegram service and shipping Android and Windows apps. I own product decisions, subscriptions, analytics, support and releases.</p><p>A visit can mean curiosity, not adoption. I separated website visitors, signed-in accounts and first verified connections, then reported incomplete checkouts separately.</p><p>Repeat visits change the conversion rate depending on the denominator. The demo shows both views on sample data.</p>
+    <small>Product discovery · Activation · Analytics</small>
+<a class="external" href="https://pokrov.space/">POKROV VPN <svg class="arr diag" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h17M13 5l7 7-7 7"/></svg></a>  </article>
+  <div class="lab" data-lab="product">
+   <div class="lab-top"><b>Try an example</b><span>Sample data</span></div>
+   <div id="options"></div><div id="output" aria-live="polite"></div>
+  </div>
+</section>
+<section class="wrap stories">
+  <article class="story" id="case-2">
+    <div><h2>A duplicate notification or a second refund?</h2><small>Billing · Subscriptions · Idempotency</small></div>
+    <div><p>A payment provider can deliver a notification several times. A single payment can also have multiple legitimate partial refunds.</p><p>I separated payment confirmation, access provisioning and refund handling. Each refund has its own identifier. Uncertain outcomes are flagged for reconciliation.</p><p>In the test scenarios, replaying an event left the subscription unchanged while distinct partial refunds were recorded independently.</p></div>
+  </article>
+  <article class="story" id="case-3">
+    <div><h2>Charts only load when needed</h2><small>Next.js · Performance · Release QA</small></div>
+    <div><p>A support operator often needs just a table. The dashboard originally loaded chart code even on those screens.</p><p>I moved traffic and funnel charts to on-demand loading and checked the initial JavaScript payload after deployment.</p><p>The compressed initial JavaScript payload fell by 23.84%. I checked the change in three browser scenarios against a test API.</p></div>
+  </article>
+  <article class="story" id="case-4">
+    <div><h2>An internal product with a QR label</h2><small>OCR · CRM · Bitrix24 · API</small></div>
+    <div><p>Colleagues manually matched purchases, asset numbers and employee records. I proposed starting at the moment a laptop arrived.</p><p>After prototyping the workflow I built an internal CRM. I connected OCR for invoices and labels to HR records, IP telephony and a label printer. A colleague wrote most of the integration code on the accounting side.</p><p>On the office network, scanning the QR code opened the asset record. Employees could confirm handover on their phones in Bitrix24.</p></div>
+  </article>
+</section>
+<section class="wrap more" id="more"><h2>More projects</h2>
+<div class="three"><article><h3>Private catalog</h3><p>I separated publishing from granting access. Staff can handle requests, tasks and access in one CRM.</p></article><article><h3>Meeting assistant</h3><p>In a separate project, I connected Telegram, image processing and a calendar. Staff review conflicting updates.</p><a class="external" href="/en/ai/">Explore <svg class="arr" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h17M13 5l7 7-7 7"/></svg></a></article><article><h3>POKROV releases</h3><p>Published builds and release history for the Android and Windows client.</p><a class="external" href="https://github.com/Kiwunaka/pokrov/releases">GitHub <svg class="arr diag" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h17M13 5l7 7-7 7"/></svg></a></article></div>
+</section>
+<section class="wrap tracks" id="work">
+  <h2>Other areas</h2>
+  <a class="track" href="/en/ai/">
+    <span class="icon" aria-hidden="true"><svg viewBox="0 0 39 40" width="38" height="38" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linejoin="round" stroke-linecap="round"><path d="M5 22 17 10l14 7-3 13-11 3L5 22Zm0 0 16-2 7 10M17 10l4 10-4 13m4-13 10-3"/><circle cx="5" cy="22" r="2.6" fill="white"/><circle cx="17" cy="10" r="2.6" fill="white"/><circle cx="31" cy="17" r="2.6" fill="white"/><circle cx="28" cy="30" r="2.6" fill="white"/><circle cx="17" cy="33" r="2.6" fill="white"/><circle cx="21" cy="20" r="2.6" fill="white"/></svg></span>
+    <h3>Applied AI</h3><span class="brief">Evidence checks, search and LLM evaluation</span><span class="go"><svg class="arr diag" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h17M13 5l7 7-7 7"/></svg></span>
+  </a>
+  <a class="track" href="/en/bi/">
+    <span class="icon" aria-hidden="true"><svg viewBox="0 0 39 40" width="38" height="38" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linejoin="round" stroke-linecap="round"><path d="M4 33V20h6v13zM16 33V13h6v20zM28 33V6h6v27z"/><path d="M5 11 15 6"/></svg></span>
+    <h3>Analytics &amp; BI</h3><span class="brief">DAX to SQL, dashboards and KPI reconciliation</span><span class="go"><svg class="arr diag" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h17M13 5l7 7-7 7"/></svg></span>
+  </a>
+  <a class="track" href="/en/data/">
+    <span class="icon" aria-hidden="true"><svg viewBox="0 0 39 40" width="38" height="38" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linejoin="round" stroke-linecap="round"><path d="M3 15 19 6l16 9-16 9zM3 21l16 9 16-9M3 27l16 9 16-9"/></svg></span>
+    <h3>Data engineering</h3><span class="brief">Data marts, reconciliation and event delivery</span><span class="go"><svg class="arr diag" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h17M13 5l7 7-7 7"/></svg></span>
+  </a>
+  <a class="track" href="/en/ml/">
+    <span class="icon" aria-hidden="true"><svg viewBox="0 0 39 40" width="38" height="38" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linejoin="round" stroke-linecap="round"><path d="M3 17v6M8 11v17M13 5v30M18 14v12M23 8v22M28 12v15M33 16v7"/></svg></span>
+    <h3>ML &amp; speech</h3><span class="brief">Training a classifier, speech synthesis and transcription</span><span class="go"><svg class="arr diag" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h17M13 5l7 7-7 7"/></svg></span>
+  </a>
+</section>
+</main>
+<footer id="contact"><div class="wrap">
+  <div><h2>Get in touch</h2><p>I work in English and Russian. Contact me for a copy of my résumé.</p></div>
+  <div class="contacts"><a class="external" href="mailto:kiwunaka@gmail.com">kiwunaka@gmail.com <svg class="arr" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h17M13 5l7 7-7 7"/></svg></a><a class="external" href="https://t.me/kiwunaka">Telegram <svg class="arr diag" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h17M13 5l7 7-7 7"/></svg></a><a class="external" href="https://github.com/Kiwunaka">GitHub <svg class="arr diag" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h17M13 5l7 7-7 7"/></svg></a></div>
+</div></footer>
+</body></html>

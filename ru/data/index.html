@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Никита Шимко — Инженерия данных</title>
+<meta name="description" content="При сверке месячной витрины не хватало 15 объектов в одной группе и двух в другой. Для разных типов данных обновления приходили в разные дни.">
+<meta property="og:title" content="Никита Шимко — Инженерия данных">
+<meta property="og:description" content="При сверке месячной витрины не хватало 15 объектов в одной группе и двух в другой. Для разных типов данных обновления приходили в разные дни.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://kiwunaka.github.io/assets/share-ru.png">
+<meta property="og:image:alt" content="Никита Шимко — Прикладной ИИ и аналитика">
+<meta name="twitter:card" content="summary_large_image">
+<meta property="og:url" content="https://kiwunaka.github.io/ru/data/">
+<link rel="canonical" href="https://kiwunaka.github.io/ru/data/">
+<link rel="alternate" hreflang="ru" href="https://kiwunaka.github.io/ru/data/">
+<link rel="alternate" hreflang="en" href="https://kiwunaka.github.io/en/data/">
+<link rel="icon" href="/assets/mark.svg" type="image/svg+xml">
+<link rel="preload" href="/assets/onest.ttf" as="font" type="font/ttf" crossorigin>
+<link rel="stylesheet" href="/assets/site.css">
+<link rel="stylesheet" href="/assets/small.css">
+<script defer src="/assets/lang.js"></script>
+<script defer src="/assets/lab.js"></script></head>
+<body>
+<a class="skip" href="#main">К содержанию</a>
+<header class="wrap top">
+  <a class="brand" href="/ru/"><img src="/assets/mark.svg" width="36" height="36" alt="">Никита Шимко</a>
+  <nav aria-label="Основная навигация">
+    <a href="/ru/#work">Проекты</a>
+    <a href="/ru/#experience">Опыт</a>
+    <a href="https://github.com/Kiwunaka">GitHub <svg class="arr diag" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h17M13 5l7 7-7 7"/></svg></a>
+  </nav>
+  <div class="top-tools">
+    <a data-language href="/en/data/" hreflang="en" lang="en" aria-label="Switch to English"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" width="19" height="19" aria-hidden="true"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/></svg>EN</a>
+    <a class="pill" href="#contact">Связаться</a>
+  </div>
+</header>
+<main id="main">
+<section class="wrap detail-hero">
+  <a class="back" href="/ru/#work"><svg class="arr left" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h17M13 5l7 7-7 7"/></svg> Все направления</a>
+  <h1>Инженерия данных</h1>
+  <div class="route-list" aria-label="Другие направления"><a href="/ru/ai/">Прикладной ИИ</a><a href="/ru/bi/">Аналитика и BI</a><a href="/ru/data/" aria-current="page">Инженерия данных</a><a href="/ru/ml/">ML и речь</a><a href="/ru/product/">Управление продуктом</a></div>
+</section>
+<section class="wrap focus" id="case-1">
+  <article>
+    <h2>Куда исчезли 17 объектов</h2>
+    <p>При сверке месячной витрины не хватало 15 объектов в одной группе и двух в другой. Для разных типов данных обновления приходили в разные дни.</p><p>В запросе одна последняя дата применялась к целой группе. Я проследил расхождение до выбора среза. В командном решении тип объекта вошёл в группировку, условие соединения и ключ сортировки ReplacingMergeTree.</p><p>Детализация расчёта теперь совпадает с детализацией хранения. На примере можно посмотреть, какие записи терялись при выборе общей даты.</p>
+    <small>ClickHouse · SQL · ReplacingMergeTree</small>
+  </article>
+  <div class="lab" data-lab="data">
+   <div class="lab-top"><b>Проверка на примере</b><span>Условные данные</span></div>
+   <div id="options"></div><div id="output" aria-live="polite"></div>
+  </div>
+</section>
+<section class="wrap stories">
+  <article class="story" id="case-2">
+    <div><h2>Пересчёт витрин в ClickHouse</h2><small>ETL · ClickHouse · SQL · dbt</small></div>
+    <div><p>В первой реализации отчёты при открытии заново присоединяли справочники и месячные показатели.</p><p>Я оптимизировал SQL, готовил зависимости и проверки для переноса в dbt. Коллеги реализовывали модели. В 11 основных наборах данных мы убрали лишние соединения и читали готовые поля из витрины.</p><p>По моей оценке, после оптимизации SQL команда ускорила пересчёт витрин и агрегаций примерно в 2,5 раза относительно первой реализации на ClickHouse.</p></div>
+  </article>
+  <article class="story" id="case-3">
+    <div><h2>Как не прислать цену билета дважды</h2><small>Python · FastAPI · SQLAlchemy · PostgreSQL</small></div>
+    <div><p>В Flight Hunter я разделил разбор запроса, поиск предложений и отправку уведомлений. Текст может понять модель, а цена должна прийти от поставщика.</p><p>API сохраняет задачу, отдельный процесс проверяет предложения. Повтор с тем же ключом и теми же параметрами возвращает существующую задачу. Если параметры изменились, API сигнализирует о конфликте.</p><p>Тесты проверяют повторное получение одной цены, незначительные колебания и сбой при доставке.</p><a class="external" href="https://github.com/Kiwunaka/aviasales">Flight Hunter <svg class="arr diag" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h17M13 5l7 7-7 7"/></svg></a></div>
+  </article>
+  <article class="story" id="case-4">
+    <div><h2>Два филиала или две карточки одного места?</h2><small>Entity resolution · Data quality · API</small></div>
+    <div><p>В проекте совместного календаря я объединил поиск мест из нескольких справочников. Одно и то же название могло обозначать как дубль, так и другой филиал.</p><p>Сначала сопоставлял имена, адреса и координаты, затем сортировал рекомендации. Расстояние само по себе не даёт достаточного основания объединять две записи.</p><p>В проверках отдельно разобрал слияние дублей и риск потери соседних филиалов.</p></div>
+  </article>
+</section>
+<section class="wrap more" id="more"><h2>Ещё проекты</h2>
+<div class="three"><article><h3>Доставка анкет</h3><p>В Telegram Mini App повторная доставка одного события возвращает уже созданную анкету. Сохранение черновика проверено и при конкурентных запросах.</p></article><article><h3>POKROV Media</h3><p>Очередь обработки файлов отделена от доставки. При сбое можно выяснить, успешно ли создан результат.</p><a class="external" href="https://t.me/pokrovmedia_bot">Открыть <svg class="arr diag" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h17M13 5l7 7-7 7"/></svg></a></article><article><h3>Контроль отчётов</h3><p>При переносе данных между системами нашёл расхождение в 73 объекта и воспроизвёл его отдельно от BI.</p><a class="external" href="/ru/bi/#case-2">Открыть <svg class="arr" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h17M13 5l7 7-7 7"/></svg></a></article></div>
+</section>
+<section class="wrap tracks" id="work">
+  <h2>Другие направления</h2>
+  <a class="track" href="/ru/ai/">
+    <span class="icon" aria-hidden="true"><svg viewBox="0 0 39 40" width="38" height="38" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linejoin="round" stroke-linecap="round"><path d="M5 22 17 10l14 7-3 13-11 3L5 22Zm0 0 16-2 7 10M17 10l4 10-4 13m4-13 10-3"/><circle cx="5" cy="22" r="2.6" fill="white"/><circle cx="17" cy="10" r="2.6" fill="white"/><circle cx="31" cy="17" r="2.6" fill="white"/><circle cx="28" cy="30" r="2.6" fill="white"/><circle cx="17" cy="33" r="2.6" fill="white"/><circle cx="21" cy="20" r="2.6" fill="white"/></svg></span>
+    <h3>Прикладной ИИ</h3><span class="brief">Ассистенты с проверкой источников, поиск и оценка LLM</span><span class="go"><svg class="arr diag" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h17M13 5l7 7-7 7"/></svg></span>
+  </a>
+  <a class="track" href="/ru/bi/">
+    <span class="icon" aria-hidden="true"><svg viewBox="0 0 39 40" width="38" height="38" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linejoin="round" stroke-linecap="round"><path d="M4 33V20h6v13zM16 33V13h6v20zM28 33V6h6v27z"/><path d="M5 11 15 6"/></svg></span>
+    <h3>Аналитика и BI</h3><span class="brief">От DAX до SQL, дашборды и расхождения в метриках</span><span class="go"><svg class="arr diag" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h17M13 5l7 7-7 7"/></svg></span>
+  </a>
+  <a class="track" href="/ru/ml/">
+    <span class="icon" aria-hidden="true"><svg viewBox="0 0 39 40" width="38" height="38" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linejoin="round" stroke-linecap="round"><path d="M3 17v6M8 11v17M13 5v30M18 14v12M23 8v22M28 12v15M33 16v7"/></svg></span>
+    <h3>ML и речь</h3><span class="brief">Обучение классификатора, синтез и распознавание речи</span><span class="go"><svg class="arr diag" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h17M13 5l7 7-7 7"/></svg></span>
+  </a>
+  <a class="track" href="/ru/product/">
+    <span class="icon" aria-hidden="true"><svg viewBox="0 0 39 40" width="38" height="38" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linejoin="round" stroke-linecap="round"><path d="M17 5a15 15 0 1 0 16 17H17z" /><path d="M22 4v13h13A15 15 0 0 0 22 4Z"/></svg></span>
+    <h3>Управление продуктом</h3><span class="brief">POKROV, подписки, аналитика и внутренние продукты</span><span class="go"><svg class="arr diag" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h17M13 5l7 7-7 7"/></svg></span>
+  </a>
+</section>
+</main>
+<footer id="contact"><div class="wrap">
+  <div><h2>Связаться со мной</h2><p>Готов к работе на русском и английском. Резюме отправлю лично.</p></div>
+  <div class="contacts"><a class="external" href="mailto:kiwunaka@gmail.com">kiwunaka@gmail.com <svg class="arr" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h17M13 5l7 7-7 7"/></svg></a><a class="external" href="https://t.me/kiwunaka">Telegram <svg class="arr diag" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h17M13 5l7 7-7 7"/></svg></a><a class="external" href="https://github.com/Kiwunaka">GitHub <svg class="arr diag" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h17M13 5l7 7-7 7"/></svg></a></div>
+</div></footer>
+</body></html>

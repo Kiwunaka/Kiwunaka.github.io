@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Nikita Shimko — ML &amp; speech</title>
+<meta name="description" content="I needed to know how much GPU memory local speech synthesis would leave for other work and how closely each voice would match a reference.">
+<meta property="og:title" content="Nikita Shimko — ML &amp; speech">
+<meta property="og:description" content="I needed to know how much GPU memory local speech synthesis would leave for other work and how closely each voice would match a reference.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://kiwunaka.github.io/assets/share-en.png">
+<meta property="og:image:alt" content="Nikita Shimko — Applied AI and analytics">
+<meta name="twitter:card" content="summary_large_image">
+<meta property="og:url" content="https://kiwunaka.github.io/en/ml/">
+<link rel="canonical" href="https://kiwunaka.github.io/en/ml/">
+<link rel="alternate" hreflang="ru" href="https://kiwunaka.github.io/ru/ml/">
+<link rel="alternate" hreflang="en" href="https://kiwunaka.github.io/en/ml/">
+<link rel="icon" href="/assets/mark.svg" type="image/svg+xml">
+<link rel="preload" href="/assets/onest.ttf" as="font" type="font/ttf" crossorigin>
+<link rel="stylesheet" href="/assets/site.css">
+<link rel="stylesheet" href="/assets/small.css">
+<script defer src="/assets/lang.js"></script>
+<script defer src="/assets/lab.js"></script></head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="wrap top">
+  <a class="brand" href="/en/"><img src="/assets/mark.svg" width="36" height="36" alt="">Nikita Shimko</a>
+  <nav aria-label="Main navigation">
+    <a href="/en/#work">Projects</a>
+    <a href="/en/#experience">Experience</a>
+    <a href="https://github.com/Kiwunaka">GitHub <svg class="arr diag" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h17M13 5l7 7-7 7"/></svg></a>
+  </nav>
+  <div class="top-tools">
+    <a data-language href="/ru/ml/" hreflang="ru" lang="ru" aria-label="Переключить на русский"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" width="19" height="19" aria-hidden="true"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/></svg>RU</a>
+    <a class="pill" href="#contact">Contact</a>
+  </div>
+</header>
+<main id="main">
+<section class="wrap detail-hero">
+  <a class="back" href="/en/#work"><svg class="arr left" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h17M13 5l7 7-7 7"/></svg> All areas</a>
+  <h1>ML &amp; speech</h1>
+  <div class="route-list" aria-label="Other areas"><a href="/en/ai/">Applied AI</a><a href="/en/bi/">Analytics &amp; BI</a><a href="/en/data/">Data engineering</a><a href="/en/ml/" aria-current="page">ML &amp; speech</a><a href="/en/product/">Product ownership</a></div>
+</section>
+<section class="wrap focus" id="case-1">
+  <article>
+    <h2>Five speech models, one passage</h2>
+    <p>I needed to know how much GPU memory local speech synthesis would leave for other work and how closely each voice would match a reference.</p><p>I ran five TTS models on the same Russian passage and measured peak GPU memory above baseline, pauses and pitch. I compared speaker embeddings using WeSpeaker with ONNX Runtime.</p><p>Incremental peak usage ranged from 1.8 to 5.0 GiB. I reviewed pronunciation and naturalness separately by ear. The chart compares these particular runs.</p>
+    <small>TTS · WeSpeaker · ONNX Runtime · FFmpeg</small>
+  </article>
+  <div class="lab" data-lab="ml">
+   <div class="lab-top"><b>Peak VRAM above baseline</b><span>Local benchmark</span></div>
+   <div id="options"></div><div id="output" aria-live="polite"></div>
+  </div>
+</section>
+<section class="wrap stories">
+  <article class="story" id="case-2">
+    <div><h2>A classifier with 1,223 parameters</h2><small>PyTorch · MLP · AdamW · CPU inference</small></div>
+    <div><p>For POKROV I trained a small PyTorch network to select one of seven diagnostic actions from 30 structured features.</p><p>An existing decision policy supplied the labels. I split synthetic scenarios into disjoint training, validation and test groups. I evaluated agreement with that policy and CPU inference cost.</p><p>The network matched the reference policy on 8,192 synthetic test examples. Local p95 latency including feature preparation was 0.144 ms. Real-world diagnostic outcomes require a separate study.</p></div>
+  </article>
+  <article class="story" id="case-3">
+    <div><h2>Checking speech recognition</h2><small>ASR · GigaAM · Deepgram · Telegram</small></div>
+    <div><p>I connected Telegram to audio and video transcription in POKROV Voice. In a separate experiment I compared local GigaAM with Deepgram.</p><p>I aligned transcripts to a 279-word reference across four clips. In the bot, I separately tested file processing, repeated requests and result delivery.</p><p>Both systems needed four edits in the main comparison, all on the same clip. That made it the obvious place to investigate. The sample was too small for a general ranking.</p><a class="external" href="https://t.me/pokrov_voicebot">POKROV Voice <svg class="arr diag" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h17M13 5l7 7-7 7"/></svg></a></div>
+  </article>
+  <article class="story" id="case-4">
+    <div><h2>Training and local inference</h2><small>Qwen · Transformers · SDXL · LoRA</small></div>
+    <div><p>I fine-tuned Qwen TTS and smaller speech models, using pronunciation dictionaries and targeted phrases to check word stress.</p><p>In separate experiments I made LoRA adapters for SDXL and quantized Qwen models. On a 12 GB GPU I tested bit depths, KV-cache placement and CPU and RAM offloading.</p><p>I evaluated three questions separately. Does the model fit, how long does inference take, and how do the outputs hold up on the examples that matter?</p></div>
+  </article>
+</section>
+<section class="wrap more" id="more"><h2>More projects</h2>
+<div class="three"><article><h3>Streamer OS</h3><p>Voice characters, three synthesis services, an event queue and an OBS plugin.</p><a class="external" href="https://github.com/Kiwunaka/streamer-os">GitHub <svg class="arr diag" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h17M13 5l7 7-7 7"/></svg></a></article><article><h3>AudioViz</h3><p>Live audio spectrum using WASAPI capture, a NumPy FFT and WebSocket delivery.</p><a class="external" href="https://github.com/Kiwunaka/AudioViz">GitHub <svg class="arr diag" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h17M13 5l7 7-7 7"/></svg></a></article><article><h3>Reinforcement learning</h3><p>In a PPO and MuJoCo experiment, I compared how rewarding straighter movement affected distance and lateral drift.</p></article></div>
+</section>
+<section class="wrap tracks" id="work">
+  <h2>Other areas</h2>
+  <a class="track" href="/en/ai/">
+    <span class="icon" aria-hidden="true"><svg viewBox="0 0 39 40" width="38" height="38" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linejoin="round" stroke-linecap="round"><path d="M5 22 17 10l14 7-3 13-11 3L5 22Zm0 0 16-2 7 10M17 10l4 10-4 13m4-13 10-3"/><circle cx="5" cy="22" r="2.6" fill="white"/><circle cx="17" cy="10" r="2.6" fill="white"/><circle cx="31" cy="17" r="2.6" fill="white"/><circle cx="28" cy="30" r="2.6" fill="white"/><circle cx="17" cy="33" r="2.6" fill="white"/><circle cx="21" cy="20" r="2.6" fill="white"/></svg></span>
+    <h3>Applied AI</h3><span class="brief">Evidence checks, search and LLM evaluation</span><span class="go"><svg class="arr diag" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h17M13 5l7 7-7 7"/></svg></span>
+  </a>
+  <a class="track" href="/en/bi/">
+    <span class="icon" aria-hidden="true"><svg viewBox="0 0 39 40" width="38" height="38" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linejoin="round" stroke-linecap="round"><path d="M4 33V20h6v13zM16 33V13h6v20zM28 33V6h6v27z"/><path d="M5 11 15 6"/></svg></span>
+    <h3>Analytics &amp; BI</h3><span class="brief">DAX to SQL, dashboards and KPI reconciliation</span><span class="go"><svg class="arr diag" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h17M13 5l7 7-7 7"/></svg></span>
+  </a>
+  <a class="track" href="/en/data/">
+    <span class="icon" aria-hidden="true"><svg viewBox="0 0 39 40" width="38" height="38" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linejoin="round" stroke-linecap="round"><path d="M3 15 19 6l16 9-16 9zM3 21l16 9 16-9M3 27l16 9 16-9"/></svg></span>
+    <h3>Data engineering</h3><span class="brief">Data marts, reconciliation and event delivery</span><span class="go"><svg class="arr diag" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h17M13 5l7 7-7 7"/></svg></span>
+  </a>
+  <a class="track" href="/en/product/">
+    <span class="icon" aria-hidden="true"><svg viewBox="0 0 39 40" width="38" height="38" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linejoin="round" stroke-linecap="round"><path d="M17 5a15 15 0 1 0 16 17H17z" /><path d="M22 4v13h13A15 15 0 0 0 22 4Z"/></svg></span>
+    <h3>Product ownership</h3><span class="brief">POKROV, subscriptions, analytics and internal tools</span><span class="go"><svg class="arr diag" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h17M13 5l7 7-7 7"/></svg></span>
+  </a>
+</section>
+</main>
+<footer id="contact"><div class="wrap">
+  <div><h2>Get in touch</h2><p>I work in English and Russian. Contact me for a copy of my résumé.</p></div>
+  <div class="contacts"><a class="external" href="mailto:kiwunaka@gmail.com">kiwunaka@gmail.com <svg class="arr" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h17M13 5l7 7-7 7"/></svg></a><a class="external" href="https://t.me/kiwunaka">Telegram <svg class="arr diag" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h17M13 5l7 7-7 7"/></svg></a><a class="external" href="https://github.com/Kiwunaka">GitHub <svg class="arr diag" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h17M13 5l7 7-7 7"/></svg></a></div>
+</div></footer>
+</body></html>

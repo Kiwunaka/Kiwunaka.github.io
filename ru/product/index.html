@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Никита Шимко — Управление продуктом</title>
+<meta name="description" content="Я основал POKROV. Начал с сервиса в Telegram, затем выпустил приложения для Android и Windows. Взял на себя продуктовые решения, подписки, аналитику, поддержку и выпуск обновлений.">
+<meta property="og:title" content="Никита Шимко — Управление продуктом">
+<meta property="og:description" content="Я основал POKROV. Начал с сервиса в Telegram, затем выпустил приложения для Android и Windows. Взял на себя продуктовые решения, подписки, аналитику, поддержку и выпуск обновлений.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://kiwunaka.github.io/assets/share-ru.png">
+<meta property="og:image:alt" content="Никита Шимко — Прикладной ИИ и аналитика">
+<meta name="twitter:card" content="summary_large_image">
+<meta property="og:url" content="https://kiwunaka.github.io/ru/product/">
+<link rel="canonical" href="https://kiwunaka.github.io/ru/product/">
+<link rel="alternate" hreflang="ru" href="https://kiwunaka.github.io/ru/product/">
+<link rel="alternate" hreflang="en" href="https://kiwunaka.github.io/en/product/">
+<link rel="icon" href="/assets/mark.svg" type="image/svg+xml">
+<link rel="preload" href="/assets/onest.ttf" as="font" type="font/ttf" crossorigin>
+<link rel="stylesheet" href="/assets/site.css">
+<link rel="stylesheet" href="/assets/small.css">
+<script defer src="/assets/lang.js"></script>
+<script defer src="/assets/lab.js"></script></head>
+<body>
+<a class="skip" href="#main">К содержанию</a>
+<header class="wrap top">
+  <a class="brand" href="/ru/"><img src="/assets/mark.svg" width="36" height="36" alt="">Никита Шимко</a>
+  <nav aria-label="Основная навигация">
+    <a href="/ru/#work">Проекты</a>
+    <a href="/ru/#experience">Опыт</a>
+    <a href="https://github.com/Kiwunaka">GitHub <svg class="arr diag" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h17M13 5l7 7-7 7"/></svg></a>
+  </nav>
+  <div class="top-tools">
+    <a data-language href="/en/product/" hreflang="en" lang="en" aria-label="Switch to English"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" width="19" height="19" aria-hidden="true"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/></svg>EN</a>
+    <a class="pill" href="#contact">Связаться</a>
+  </div>
+</header>
+<main id="main">
+<section class="wrap detail-hero">
+  <a class="back" href="/ru/#work"><svg class="arr left" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h17M13 5l7 7-7 7"/></svg> Все направления</a>
+  <h1>Управление продуктом</h1>
+  <div class="route-list" aria-label="Другие направления"><a href="/ru/ai/">Прикладной ИИ</a><a href="/ru/bi/">Аналитика и BI</a><a href="/ru/data/">Инженерия данных</a><a href="/ru/ml/">ML и речь</a><a href="/ru/product/" aria-current="page">Управление продуктом</a></div>
+</section>
+<section class="wrap focus" id="case-1">
+  <article>
+    <h2>От первого визита до первого подключения</h2>
+    <p>Я основал POKROV. Начал с сервиса в Telegram, затем выпустил приложения для Android и Windows. Взял на себя продуктовые решения, подписки, аналитику, поддержку и выпуск обновлений.</p><p>В воронке легко перепутать интерес и использование. Я разделил посетителей сайта, авторизованные аккаунты и первое подтверждённое подключение. Отдельно вывел прерванные попытки оплаты.</p><p>Если один человек посещает сайт несколько раз, конверсия зависит от выбора знаменателя. В демонстрации можно сравнить обе версии на условных данных.</p>
+    <small>Product discovery · Activation · Analytics</small>
+<a class="external" href="https://pokrov.space/">POKROV VPN <svg class="arr diag" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h17M13 5l7 7-7 7"/></svg></a>  </article>
+  <div class="lab" data-lab="product">
+   <div class="lab-top"><b>Проверка на примере</b><span>Условные данные</span></div>
+   <div id="options"></div><div id="output" aria-live="polite"></div>
+  </div>
+</section>
+<section class="wrap stories">
+  <article class="story" id="case-2">
+    <div><h2>Повторное уведомление или второй возврат?</h2><small>Billing · Subscriptions · Idempotency</small></div>
+    <div><p>Платёжная система может доставить одно уведомление несколько раз. При этом у одного платежа могут быть разные частичные возвраты.</p><p>Я разделил подтверждение платежа, выдачу доступа и возвраты. Для каждого возврата учитывается собственный идентификатор. Спорные операции попадают на проверку.</p><p>В сценариях проверки повторная доставка одного события не меняет подписку дважды, а отдельные частичные возвраты учитываются независимо.</p></div>
+  </article>
+  <article class="story" id="case-3">
+    <div><h2>Графики загружаются, когда нужны</h2><small>Next.js · Performance · Release QA</small></div>
+    <div><p>Сотруднику поддержки часто достаточно таблицы. В первой версии кабинета ему приходилось ждать загрузки кода графиков даже на этих страницах.</p><p>Я перевёл графики трафика и воронки на отложенную загрузку и проверил начальный объём JavaScript в опубликованной версии.</p><p>Стартовый объём JavaScript после gzip сократился на 23,84%. Изменение проверил в трёх браузерных сценариях с тестовым API.</p></div>
+  </article>
+  <article class="story" id="case-4">
+    <div><h2>Внутренний продукт с QR-этикеткой</h2><small>OCR · CRM · Bitrix24 · API</small></div>
+    <div><p>Коллеги вручную сопоставляли закупки, бухгалтерские номера и сведения о сотрудниках. Я предложил начать с момента, когда ноутбук поступает в офис.</p><p>Я собрал прототип и после согласования разработал CRM. Связал OCR документов и фотографий маркировки, кадровую систему, IP-телефонию и принтер этикеток. Интеграцию с 1С делали вместе с коллегой, который написал основную часть кода на её стороне.</p><p>Внутри офиса по QR открывалась карточка техники. В Битрикс24 сотрудник мог подтвердить получение прямо с телефона.</p></div>
+  </article>
+</section>
+<section class="wrap more" id="more"><h2>Ещё проекты</h2>
+<div class="three"><article><h3>Закрытый каталог</h3><p>Разделил публикацию материала и выдачу права просмотра. Сотрудник управляет заявками, задачами и доступом из одной CRM.</p></article><article><h3>Помощник для встреч</h3><p>В другом проекте я связал Telegram, обработку изображений и календарь. Конфликтующие изменения проверяет сотрудник.</p><a class="external" href="/ru/ai/">Открыть <svg class="arr" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h17M13 5l7 7-7 7"/></svg></a></article><article><h3>Релизы POKROV</h3><p>Публичные версии, история обновлений и клиент для Android и Windows.</p><a class="external" href="https://github.com/Kiwunaka/pokrov/releases">GitHub <svg class="arr diag" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h17M13 5l7 7-7 7"/></svg></a></article></div>
+</section>
+<section class="wrap tracks" id="work">
+  <h2>Другие направления</h2>
+  <a class="track" href="/ru/ai/">
+    <span class="icon" aria-hidden="true"><svg viewBox="0 0 39 40" width="38" height="38" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linejoin="round" stroke-linecap="round"><path d="M5 22 17 10l14 7-3 13-11 3L5 22Zm0 0 16-2 7 10M17 10l4 10-4 13m4-13 10-3"/><circle cx="5" cy="22" r="2.6" fill="white"/><circle cx="17" cy="10" r="2.6" fill="white"/><circle cx="31" cy="17" r="2.6" fill="white"/><circle cx="28" cy="30" r="2.6" fill="white"/><circle cx="17" cy="33" r="2.6" fill="white"/><circle cx="21" cy="20" r="2.6" fill="white"/></svg></span>
+    <h3>Прикладной ИИ</h3><span class="brief">Ассистенты с проверкой источников, поиск и оценка LLM</span><span class="go"><svg class="arr diag" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h17M13 5l7 7-7 7"/></svg></span>
+  </a>
+  <a class="track" href="/ru/bi/">
+    <span class="icon" aria-hidden="true"><svg viewBox="0 0 39 40" width="38" height="38" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linejoin="round" stroke-linecap="round"><path d="M4 33V20h6v13zM16 33V13h6v20zM28 33V6h6v27z"/><path d="M5 11 15 6"/></svg></span>
+    <h3>Аналитика и BI</h3><span class="brief">От DAX до SQL, дашборды и расхождения в метриках</span><span class="go"><svg class="arr diag" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h17M13 5l7 7-7 7"/></svg></span>
+  </a>
+  <a class="track" href="/ru/data/">
+    <span class="icon" aria-hidden="true"><svg viewBox="0 0 39 40" width="38" height="38" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linejoin="round" stroke-linecap="round"><path d="M3 15 19 6l16 9-16 9zM3 21l16 9 16-9M3 27l16 9 16-9"/></svg></span>
+    <h3>Инженерия данных</h3><span class="brief">Витрины, сверка источников и доставка событий</span><span class="go"><svg class="arr diag" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h17M13 5l7 7-7 7"/></svg></span>
+  </a>
+  <a class="track" href="/ru/ml/">
+    <span class="icon" aria-hidden="true"><svg viewBox="0 0 39 40" width="38" height="38" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linejoin="round" stroke-linecap="round"><path d="M3 17v6M8 11v17M13 5v30M18 14v12M23 8v22M28 12v15M33 16v7"/></svg></span>
+    <h3>ML и речь</h3><span class="brief">Обучение классификатора, синтез и распознавание речи</span><span class="go"><svg class="arr diag" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h17M13 5l7 7-7 7"/></svg></span>
+  </a>
+</section>
+</main>
+<footer id="contact"><div class="wrap">
+  <div><h2>Связаться со мной</h2><p>Готов к работе на русском и английском. Резюме отправлю лично.</p></div>
+  <div class="contacts"><a class="external" href="mailto:kiwunaka@gmail.com">kiwunaka@gmail.com <svg class="arr" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h17M13 5l7 7-7 7"/></svg></a><a class="external" href="https://t.me/kiwunaka">Telegram <svg class="arr diag" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h17M13 5l7 7-7 7"/></svg></a><a class="external" href="https://github.com/Kiwunaka">GitHub <svg class="arr diag" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h17M13 5l7 7-7 7"/></svg></a></div>
+</div></footer>
+</body></html>

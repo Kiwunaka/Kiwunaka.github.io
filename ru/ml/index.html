@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Никита Шимко — ML и речь</title>
+<meta name="description" content="При выборе локального синтеза мне нужно было понять, сколько памяти останется на остальные задачи и насколько голос сохранит тембр.">
+<meta property="og:title" content="Никита Шимко — ML и речь">
+<meta property="og:description" content="При выборе локального синтеза мне нужно было понять, сколько памяти останется на остальные задачи и насколько голос сохранит тембр.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://kiwunaka.github.io/assets/share-ru.png">
+<meta property="og:image:alt" content="Никита Шимко — Прикладной ИИ и аналитика">
+<meta name="twitter:card" content="summary_large_image">
+<meta property="og:url" content="https://kiwunaka.github.io/ru/ml/">
+<link rel="canonical" href="https://kiwunaka.github.io/ru/ml/">
+<link rel="alternate" hreflang="ru" href="https://kiwunaka.github.io/ru/ml/">
+<link rel="alternate" hreflang="en" href="https://kiwunaka.github.io/en/ml/">
+<link rel="icon" href="/assets/mark.svg" type="image/svg+xml">
+<link rel="preload" href="/assets/onest.ttf" as="font" type="font/ttf" crossorigin>
+<link rel="stylesheet" href="/assets/site.css">
+<link rel="stylesheet" href="/assets/small.css">
+<script defer src="/assets/lang.js"></script>
+<script defer src="/assets/lab.js"></script></head>
+<body>
+<a class="skip" href="#main">К содержанию</a>
+<header class="wrap top">
+  <a class="brand" href="/ru/"><img src="/assets/mark.svg" width="36" height="36" alt="">Никита Шимко</a>
+  <nav aria-label="Основная навигация">
+    <a href="/ru/#work">Проекты</a>
+    <a href="/ru/#experience">Опыт</a>
+    <a href="https://github.com/Kiwunaka">GitHub <svg class="arr diag" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h17M13 5l7 7-7 7"/></svg></a>
+  </nav>
+  <div class="top-tools">
+    <a data-language href="/en/ml/" hreflang="en" lang="en" aria-label="Switch to English"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" width="19" height="19" aria-hidden="true"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/></svg>EN</a>
+    <a class="pill" href="#contact">Связаться</a>
+  </div>
+</header>
+<main id="main">
+<section class="wrap detail-hero">
+  <a class="back" href="/ru/#work"><svg class="arr left" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h17M13 5l7 7-7 7"/></svg> Все направления</a>
+  <h1>ML и речь</h1>
+  <div class="route-list" aria-label="Другие направления"><a href="/ru/ai/">Прикладной ИИ</a><a href="/ru/bi/">Аналитика и BI</a><a href="/ru/data/">Инженерия данных</a><a href="/ru/ml/" aria-current="page">ML и речь</a><a href="/ru/product/">Управление продуктом</a></div>
+</section>
+<section class="wrap focus" id="case-1">
+  <article>
+    <h2>Пять голосовых моделей на одном фрагменте</h2>
+    <p>При выборе локального синтеза мне нужно было понять, сколько памяти останется на остальные задачи и насколько голос сохранит тембр.</p><p>Сравнил пять TTS-моделей на одном русском фрагменте. Измерял прирост пикового расхода видеопамяти над фоном, паузы и основную частоту. Для сравнения тембра использовал WeSpeaker через ONNX Runtime.</p><p>Прирост составил от 1,8 до 5,0 ГиБ. Произношение и естественность проверял отдельно на слух. На графике можно сравнить модели в условиях этого прогона.</p>
+    <small>TTS · WeSpeaker · ONNX Runtime · FFmpeg</small>
+  </article>
+  <div class="lab" data-lab="ml">
+   <div class="lab-top"><b>Пиковый прирост VRAM</b><span>Локальный замер</span></div>
+   <div id="options"></div><div id="output" aria-live="polite"></div>
+  </div>
+</section>
+<section class="wrap stories">
+  <article class="story" id="case-2">
+    <div><h2>Классификатор на 1 223 параметра</h2><small>PyTorch · MLP · AdamW · CPU inference</small></div>
+    <div><p>Для POKROV я обучил на PyTorch небольшую сеть. По 30 структурированным признакам она выбирает одно из семи дальнейших диагностических действий.</p><p>Разметку давал существующий алгоритм. Я разделил синтетические сценарии на непересекающиеся группы для обучения, валидации и теста. Проверил и качество воспроизведения решений, и стоимость запуска на CPU.</p><p>На 8 192 тестовых примерах модель повторила решения исходного алгоритма. Локальный p95 с подготовкой признаков составил 0,144 мс. Реальную пользу для пользователей нужно измерять отдельно.</p></div>
+  </article>
+  <article class="story" id="case-3">
+    <div><h2>Как проверял распознавание речи</h2><small>ASR · GigaAM · Deepgram · Telegram</small></div>
+    <div><p>В POKROV Voice я связал Telegram с распознаванием аудио и видео. В отдельном эксперименте сравнил локальный GigaAM с Deepgram.</p><p>Сверил расшифровки с эталоном из 279 слов в четырёх фрагментах. В боте отдельно проверял обработку файлов, повторные запросы и доставку результата.</p><p>В основном сравнении у каждой системы было четыре правки, и все они пришлись на один фрагмент. Начинать разбор имело смысл с него. Выборка слишком мала для общего рейтинга.</p><a class="external" href="https://t.me/pokrov_voicebot">POKROV Voice <svg class="arr diag" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h17M13 5l7 7-7 7"/></svg></a></div>
+  </article>
+  <article class="story" id="case-4">
+    <div><h2>Обучение и локальный инференс</h2><small>Qwen · Transformers · SDXL · LoRA</small></div>
+    <div><p>Работал с дообучением Qwen TTS и небольших речевых моделей. Для проверки произношения готовил словари и фразы, в которых важны ударения.</p><p>В отдельных экспериментах делал LoRA для SDXL и квантировал Qwen. На видеокарте с 12 ГБ памяти проверял разные разрядности и варианты размещения KV-кэша, выгрузку на CPU и в оперативную память.</p><p>Эти эксперименты помогли разделить три задачи. Сначала добиться запуска в доступной памяти, затем измерить задержку и отдельно проверить качество на нужных примерах.</p></div>
+  </article>
+</section>
+<section class="wrap more" id="more"><h2>Ещё проекты</h2>
+<div class="three"><article><h3>Streamer OS</h3><p>Голосовые персонажи, три сервиса синтеза, очередь событий и плагин для OBS.</p><a class="external" href="https://github.com/Kiwunaka/streamer-os">GitHub <svg class="arr diag" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h17M13 5l7 7-7 7"/></svg></a></article><article><h3>AudioViz</h3><p>Спектр звука в реальном времени. Захват WASAPI, FFT в NumPy, доставка по WebSocket.</p><a class="external" href="https://github.com/Kiwunaka/AudioViz">GitHub <svg class="arr diag" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h17M13 5l7 7-7 7"/></svg></a></article><article><h3>Обучение с подкреплением</h3><p>В эксперименте с PPO и MuJoCo я сравнивал, как награда за прямолинейность меняет дистанцию и боковой снос виртуального агента.</p></article></div>
+</section>
+<section class="wrap tracks" id="work">
+  <h2>Другие направления</h2>
+  <a class="track" href="/ru/ai/">
+    <span class="icon" aria-hidden="true"><svg viewBox="0 0 39 40" width="38" height="38" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linejoin="round" stroke-linecap="round"><path d="M5 22 17 10l14 7-3 13-11 3L5 22Zm0 0 16-2 7 10M17 10l4 10-4 13m4-13 10-3"/><circle cx="5" cy="22" r="2.6" fill="white"/><circle cx="17" cy="10" r="2.6" fill="white"/><circle cx="31" cy="17" r="2.6" fill="white"/><circle cx="28" cy="30" r="2.6" fill="white"/><circle cx="17" cy="33" r="2.6" fill="white"/><circle cx="21" cy="20" r="2.6" fill="white"/></svg></span>
+    <h3>Прикладной ИИ</h3><span class="brief">Ассистенты с проверкой источников, поиск и оценка LLM</span><span class="go"><svg class="arr diag" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h17M13 5l7 7-7 7"/></svg></span>
+  </a>
+  <a class="track" href="/ru/bi/">
+    <span class="icon" aria-hidden="true"><svg viewBox="0 0 39 40" width="38" height="38" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linejoin="round" stroke-linecap="round"><path d="M4 33V20h6v13zM16 33V13h6v20zM28 33V6h6v27z"/><path d="M5 11 15 6"/></svg></span>
+    <h3>Аналитика и BI</h3><span class="brief">От DAX до SQL, дашборды и расхождения в метриках</span><span class="go"><svg class="arr diag" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h17M13 5l7 7-7 7"/></svg></span>
+  </a>
+  <a class="track" href="/ru/data/">
+    <span class="icon" aria-hidden="true"><svg viewBox="0 0 39 40" width="38" height="38" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linejoin="round" stroke-linecap="round"><path d="M3 15 19 6l16 9-16 9zM3 21l16 9 16-9M3 27l16 9 16-9"/></svg></span>
+    <h3>Инженерия данных</h3><span class="brief">Витрины, сверка источников и доставка событий</span><span class="go"><svg class="arr diag" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h17M13 5l7 7-7 7"/></svg></span>
+  </a>
+  <a class="track" href="/ru/product/">
+    <span class="icon" aria-hidden="true"><svg viewBox="0 0 39 40" width="38" height="38" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linejoin="round" stroke-linecap="round"><path d="M17 5a15 15 0 1 0 16 17H17z" /><path d="M22 4v13h13A15 15 0 0 0 22 4Z"/></svg></span>
+    <h3>Управление продуктом</h3><span class="brief">POKROV, подписки, аналитика и внутренние продукты</span><span class="go"><svg class="arr diag" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h17M13 5l7 7-7 7"/></svg></span>
+  </a>
+</section>
+</main>
+<footer id="contact"><div class="wrap">
+  <div><h2>Связаться со мной</h2><p>Готов к работе на русском и английском. Резюме отправлю лично.</p></div>
+  <div class="contacts"><a class="external" href="mailto:kiwunaka@gmail.com">kiwunaka@gmail.com <svg class="arr" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h17M13 5l7 7-7 7"/></svg></a><a class="external" href="https://t.me/kiwunaka">Telegram <svg class="arr diag" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h17M13 5l7 7-7 7"/></svg></a><a class="external" href="https://github.com/Kiwunaka">GitHub <svg class="arr diag" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h17M13 5l7 7-7 7"/></svg></a></div>
+</div></footer>
+</body></html>

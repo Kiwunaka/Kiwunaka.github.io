@@ -1,0 +1,44 @@
+@media(max-width:1110px){
+ :root{--gutter:5vw}.intro{grid-template-columns:49% 51%}.intro h1{font-size:5.25vw}html:lang(en) .intro h1{font-size:6vw}
+ .intro p{font-size:16px;max-width:95%}.intro{min-height:500px}figcaption{gap:11px;margin-inline:3%}
+ .experiment{font-size:12px;gap:3px}.switch button{width:34px;height:34px}.switch .arr{width:17px}
+ .experience{grid-template-columns:25% auto}.track{grid-template-columns:7% 37% 1fr 50px}
+ .top{gap:30px}.top-tools,nav{gap:22px}.lab{font-size:15px}.lab dt{font-size:12px}
+ .focus,.story{grid-template-columns:43% 53%;gap:4%}.story p,.focus p{font-size:16px}
+}
+@media(max-width:900px){
+ .top{height:80px;font-size:14px}.brand{font-size:19px}.top-tools{gap:17px}nav{gap:17px}
+ .intro{padding-top:18px;padding-bottom:38px;min-height:430px}.location{font-size:13px;margin-bottom:18px}
+ .intro p{margin-top:17px;font-size:15px}.actions{margin-top:22px;font-size:15px;gap:21px}.primary{padding:14px 18px;gap:9px}
+ .sample{font-size:13px}.sample span{font-size:12px}.experiment{font-size:0}.experiment .arr{height:21px;width:21px}
+ .track{grid-template-columns:50px 1fr 44px;row-gap:5px}.track .brief{grid-column:2;grid-row:2;font-size:15px}.icon,.go{grid-row:1 / 3}.go{grid-column:3}
+ .showcase .wrap,.experience,footer .wrap{gap:34px;grid-template-columns:1fr;padding-block:60px}.family p,footer p{max-width:32em}
+ .experience article{gap:20px;grid-template-columns:29% 1fr}
+ .focus,.story{grid-template-columns:1fr;gap:27px;padding-block:34px}
+ .focus p,.story p{max-width:45em}.lab{padding:30px}.lab dt{font-size:15px}.route-list{font-size:14px;gap:18px}
+ .three{grid-template-columns:1fr;gap:31px}.more{padding:42px 0}.tracks{padding:42px 0 62px}
+}
+@media(max-width:740px){
+ :root{--gutter:6vw}.top{height:75px;gap:12px}.top nav{display:none}.brand img{width:31px;height:31px}.brand{gap:7px;letter-spacing:-.043em;font-size:18px}
+ .pill{padding:9px 14px}.top-tools{gap:14px}.top-tools a{font-size:13px}
+ .intro{grid-template-columns:1fr;padding:44px 0 35px;gap:8px}.intro h1,html:lang(en) .intro h1{font-size:clamp(39px,10.4vw,62px)}
+ .intro p{font-size:16px;max-width:32em;margin-top:18px}.location{font-size:14px}
+ .intro-text{width:100%;min-width:0}.intro .actions{margin-top:25px}#voice{margin:0 auto;width:100%;max-width:510px;padding-top:5px}
+ .stage{margin:0 -4%}figcaption{margin:3px 0 0;gap:12px}.experiment{font-size:13px;gap:5px}.experiment .arr{width:17px;height:17px}
+ .track{grid-template-columns:42px 1fr 36px;padding:20px 0}.track .icon{align-self:start}.track .brief{padding:0;font-size:14px}
+ .icon svg{width:29px;height:32px}.track h3{font-size:21px;letter-spacing:-.045em}.go{width:35px;height:35px}.go .arr{width:18px}
+ .tracks h2{margin-bottom:13px}.showcase .wrap,.experience,footer .wrap{padding-block:52px}.experience article{grid-template-columns:1fr;gap:8px;padding:22px 0}
+ .experience .wrap{gap:10px}.experience h3{font-size:22px}.experience b{font-size:15px}.experience p{font-size:15px}.products a{grid-template-columns:1fr minmax(0,1.1fr) 18px;gap:6px}
+ .products strong{font-size:15px}.products span{font-size:13px}
+ .detail-hero{padding-block:29px 25px}.detail-hero h1{font-size:clamp(38px,9vw,54px);max-width:12em}.route-list{margin-top:16px;gap:2px 17px}
+ .focus h2,.story h2{font-size:28px}.story{gap:15px}.story small{margin-top:9px}.lab{padding:20px;border-radius:17px}.lab-top b{font-size:16px}
+ .lab-top span{font-size:12px}.lab-top{align-items:flex-start}.lab dd{font-size:25px}.lab dt{font-size:12px}.lab dl{gap:8px}
+ .choices{margin:18px 0;gap:5px}.choices button{font-size:13px;padding:8px 11px}.lab table{font-size:13px}
+}
+@media(max-width:470px){
+ .experiment{font-size:0}.experiment .arr{height:23px;width:23px}.top-tools svg{display:none}.top-tools{gap:15px}
+ .top-tools .pill{padding:9px 13px}.brand{font-size:17px}.brand img{width:27px}
+ .actions{gap:19px}.products a{grid-template-columns:1fr 30px;gap:0}.products span{grid-row:2}.products svg{grid-column:2;grid-row:1 / 3}
+}
+@media(max-width:365px){.top-tools{gap:8px}.top-tools .pill{padding:8px 10px}.brand{font-size:15px}.top{gap:8px}.lab{padding:16px}.lab dt{font-size:11px}.lab-top{flex-wrap:wrap;gap:3px}.experiment{margin-left:auto}.sample{font-size:12px}.sample span{font-size:11px}.intro h1,html:lang(en) .intro h1{font-size:10vw}}
+@media(prefers-reduced-motion:reduce){:root{scroll-behavior:auto}*,*::before,*::after{transition:none!important}}

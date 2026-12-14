@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Nikita Shimko — Analytics &amp; BI</title>
+<meta name="description" content="The migration started with an editable Power BI dashboard. I reconstructed the KPI definitions from DAX measures and tested how they responded to filters.">
+<meta property="og:title" content="Nikita Shimko — Analytics &amp; BI">
+<meta property="og:description" content="The migration started with an editable Power BI dashboard. I reconstructed the KPI definitions from DAX measures and tested how they responded to filters.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://kiwunaka.github.io/assets/share-en.png">
+<meta property="og:image:alt" content="Nikita Shimko — Applied AI and analytics">
+<meta name="twitter:card" content="summary_large_image">
+<meta property="og:url" content="https://kiwunaka.github.io/en/bi/">
+<link rel="canonical" href="https://kiwunaka.github.io/en/bi/">
+<link rel="alternate" hreflang="ru" href="https://kiwunaka.github.io/ru/bi/">
+<link rel="alternate" hreflang="en" href="https://kiwunaka.github.io/en/bi/">
+<link rel="icon" href="/assets/mark.svg" type="image/svg+xml">
+<link rel="preload" href="/assets/onest.ttf" as="font" type="font/ttf" crossorigin>
+<link rel="stylesheet" href="/assets/site.css">
+<link rel="stylesheet" href="/assets/small.css">
+<script defer src="/assets/lang.js"></script>
+<script defer src="/assets/lab.js"></script></head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="wrap top">
+  <a class="brand" href="/en/"><img src="/assets/mark.svg" width="36" height="36" alt="">Nikita Shimko</a>
+  <nav aria-label="Main navigation">
+    <a href="/en/#work">Projects</a>
+    <a href="/en/#experience">Experience</a>
+    <a href="https://github.com/Kiwunaka">GitHub <svg class="arr diag" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h17M13 5l7 7-7 7"/></svg></a>
+  </nav>
+  <div class="top-tools">
+    <a data-language href="/ru/bi/" hreflang="ru" lang="ru" aria-label="Переключить на русский"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" width="19" height="19" aria-hidden="true"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/></svg>RU</a>
+    <a class="pill" href="#contact">Contact</a>
+  </div>
+</header>
+<main id="main">
+<section class="wrap detail-hero">
+  <a class="back" href="/en/#work"><svg class="arr left" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h17M13 5l7 7-7 7"/></svg> All areas</a>
+  <h1>Analytics &amp; BI</h1>
+  <div class="route-list" aria-label="Other areas"><a href="/en/ai/">Applied AI</a><a href="/en/bi/" aria-current="page">Analytics &amp; BI</a><a href="/en/data/">Data engineering</a><a href="/en/ml/">ML &amp; speech</a><a href="/en/product/">Product ownership</a></div>
+</section>
+<section class="wrap focus" id="case-1">
+  <article>
+    <h2>One quarter, three aggregation rules</h2>
+    <p>The migration started with an editable Power BI dashboard. I reconstructed the KPI definitions from DAX measures and tested how they responded to filters.</p><p>Quarterly sales add up, available supply is averaged across months and closing inventory uses the last reporting date. I translated the rules into SQL and Jinja, configured Apache Superset and checked the results against both databases.</p><p>After our team’s migration, the dashboards loaded roughly three times as fast as the previous Power BI reports. This is a project-specific estimate.</p>
+    <small>Power BI · DAX · Apache Superset · Jinja · SQL</small>
+  </article>
+  <div class="lab" data-lab="bi">
+   <div class="lab-top"><b>Try an example</b><span>Sample data</span></div>
+   <div id="options"></div><div id="output" aria-live="polite"></div>
+  </div>
+</section>
+<section class="wrap stories">
+  <article class="story" id="case-2">
+    <div><h2>Tracing a 73-item discrepancy</h2><small>MySQL · ClickHouse · Data quality</small></div>
+    <div><p>Two of three control metrics matched across reporting systems. The new report was missing 73 items on the third.</p><p>I ran the calculation for the same dates, locations and item types, first in MySQL and then against the source tables in ClickHouse.</p><p>The discrepancy was identical in the underlying sources. That narrowed the next investigation to data ingestion and join keys.</p></div>
+  </article>
+  <article class="story" id="case-3">
+    <div><h2>What counts as a first use?</h2><small>Product analytics · SQL · Cohorts</small></div>
+    <div><p>A POKROV visitor can return via another link and sign in from a different device before connecting for the first time.</p><p>I separated sessions, accounts and verified connections. Using the precise event timestamp preserved attribution when a visit and an activation fell within the same five-minute reporting bucket.</p><p>The report distinguishes signup from activation and exposes incomplete checkouts. Older accounts with partial histories are handled separately.</p></div>
+  </article>
+  <article class="story" id="case-4">
+    <div><h2>Shared reporting for field teams and customers</h2><small>Python · PostgreSQL · Cube.js · Streamlit</small></div>
+    <div><p>Dozens of industrial units sent telemetry across time zones. Each customer needed a report for their own date range.</p><p>I connected the equipment APIs to PostgreSQL, built interactive dashboards and added exports. Scheduled checks monitored connectivity.</p><p>Customers could export reports themselves. Connectivity alerts gave the team a clear starting point for investigating gaps.</p></div>
+  </article>
+</section>
+<section class="wrap more" id="more"><h2>More projects</h2>
+<div class="three"><article><h3>Custom Apache Superset build</h3><p>Russian localization, default chart zoom behavior and Docker builds with GitHub Actions.</p><a class="external" href="https://github.com/Kiwunaka/superset-customRU6">GitHub <svg class="arr diag" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h17M13 5l7 7-7 7"/></svg></a></article><article><h3>Meeting funnel</h3><p>The date of the missed meeting determines the reporting period, even when the record is edited later.</p></article><article><h3>Travel spend</h3><p>I combined Smartway data with OCR receipts. Employees could verify trips and view their travel maps in Bitrix24.</p></article></div>
+</section>
+<section class="wrap tracks" id="work">
+  <h2>Other areas</h2>
+  <a class="track" href="/en/ai/">
+    <span class="icon" aria-hidden="true"><svg viewBox="0 0 39 40" width="38" height="38" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linejoin="round" stroke-linecap="round"><path d="M5 22 17 10l14 7-3 13-11 3L5 22Zm0 0 16-2 7 10M17 10l4 10-4 13m4-13 10-3"/><circle cx="5" cy="22" r="2.6" fill="white"/><circle cx="17" cy="10" r="2.6" fill="white"/><circle cx="31" cy="17" r="2.6" fill="white"/><circle cx="28" cy="30" r="2.6" fill="white"/><circle cx="17" cy="33" r="2.6" fill="white"/><circle cx="21" cy="20" r="2.6" fill="white"/></svg></span>
+    <h3>Applied AI</h3><span class="brief">Evidence checks, search and LLM evaluation</span><span class="go"><svg class="arr diag" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h17M13 5l7 7-7 7"/></svg></span>
+  </a>
+  <a class="track" href="/en/data/">
+    <span class="icon" aria-hidden="true"><svg viewBox="0 0 39 40" width="38" height="38" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linejoin="round" stroke-linecap="round"><path d="M3 15 19 6l16 9-16 9zM3 21l16 9 16-9M3 27l16 9 16-9"/></svg></span>
+    <h3>Data engineering</h3><span class="brief">Data marts, reconciliation and event delivery</span><span class="go"><svg class="arr diag" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h17M13 5l7 7-7 7"/></svg></span>
+  </a>
+  <a class="track" href="/en/ml/">
+    <span class="icon" aria-hidden="true"><svg viewBox="0 0 39 40" width="38" height="38" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linejoin="round" stroke-linecap="round"><path d="M3 17v6M8 11v17M13 5v30M18 14v12M23 8v22M28 12v15M33 16v7"/></svg></span>
+    <h3>ML &amp; speech</h3><span class="brief">Training a classifier, speech synthesis and transcription</span><span class="go"><svg class="arr diag" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h17M13 5l7 7-7 7"/></svg></span>
+  </a>
+  <a class="track" href="/en/product/">
+    <span class="icon" aria-hidden="true"><svg viewBox="0 0 39 40" width="38" height="38" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linejoin="round" stroke-linecap="round"><path d="M17 5a15 15 0 1 0 16 17H17z" /><path d="M22 4v13h13A15 15 0 0 0 22 4Z"/></svg></span>
+    <h3>Product ownership</h3><span class="brief">POKROV, subscriptions, analytics and internal tools</span><span class="go"><svg class="arr diag" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h17M13 5l7 7-7 7"/></svg></span>
+  </a>
+</section>
+</main>
+<footer id="contact"><div class="wrap">
+  <div><h2>Get in touch</h2><p>I work in English and Russian. Contact me for a copy of my résumé.</p></div>
+  <div class="contacts"><a class="external" href="mailto:kiwunaka@gmail.com">kiwunaka@gmail.com <svg class="arr" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h17M13 5l7 7-7 7"/></svg></a><a class="external" href="https://t.me/kiwunaka">Telegram <svg class="arr diag" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h17M13 5l7 7-7 7"/></svg></a><a class="external" href="https://github.com/Kiwunaka">GitHub <svg class="arr diag" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h17M13 5l7 7-7 7"/></svg></a></div>
+</div></footer>
+</body></html>
